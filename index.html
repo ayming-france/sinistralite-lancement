@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sinistralite.ayming.fr · les premiers jours</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://ayming-france.github.io/assets/engine/slides.css">
+  <style>
+    :root {
+      --ay-primary: #11a9e6;
+      --ay-dark: #00456d;
+      --ay-text: #0f172a;
+      --ay-gray: #6b7280;
+      --ay-light: #9ca3af;
+      --ay-line: #e5e7eb;
+      --ay-bg-subtle: #eef2f6;
+      --ay-bg-light: #f8fafc;
+      --src-web: #E8743B;
+      --src-share: #7B5EC6;
+    }
+    .slide-inner.insights { padding: 48px 72px; width: 100%; }
+    .slide-title.compact { font-size: 30px; margin-bottom: 14px; }
+    .slide-subtitle { font-size: 16px; color: var(--ay-gray); max-width: 820px; margin: 0 0 36px 0; line-height: 1.45; }
+    .footnote { font-size: 11px; color: var(--ay-light); margin-top: 18px; line-height: 1.5; }
+    .footnote b { color: var(--ay-gray); font-weight: 700; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .banner-credit { margin-left: auto; margin-right: 28px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.92); letter-spacing: 0.3px; white-space: nowrap; text-decoration: none; }
+    .banner-credit:hover { text-decoration: underline; color: #fff; }
+    .banner-credit + .banner-controls { margin-left: 0; }
+    .cover-credit { margin-top: 20px; font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.3px; opacity: 0.9; }
+
+    /* chapter-style closing slide, same as the other decks */
+    .slide.chap { background: linear-gradient(135deg, var(--ay-dark) 0%, var(--blue-mid) 55%, var(--gradient-green-end) 100%); }
+    .slide-inner.chap-in { max-width: none; height: 100%; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 56px; padding: 0 110px; box-sizing: border-box; }
+    .chap-n { font-size: 190px; font-weight: 800; line-height: 1; color: rgba(255,255,255,.18); letter-spacing: -6px; }
+    .chap-t { color: var(--bg-white); text-align: left; }
+    .chap-k { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-accent); }
+    .chap-t h1 { margin: 0; font-size: 46px; line-height: 1.1; color: var(--bg-white); font-weight: 800; }
+    .chap-s { margin: 12px 0 22px; font-size: 19px; color: rgba(255,255,255,.82); }
+
+    .sl-fr .sl-lb, .sl-fh span:first-child, .sl-dp > div, .sl-ic, .sl-ak, .sl-sw .sl-sl, .sl-mt, .sl-qq, .sl-qd, .sl-qh span { text-align: left; }
+
+    /* 2 · launch day */
+    .sl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; width: 100%; }
+    .sl-stat { background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 14px; padding: 22px 20px; text-align: center; }
+    .sl-stat b { display: block; font-size: 60px; line-height: 1; font-weight: 800; color: var(--ay-dark); font-variant-numeric: tabular-nums; }
+    .sl-stat b sup { font-size: 24px; color: var(--ay-gray); vertical-align: top; margin-left: 2px; }
+    .sl-stat span { display: block; margin-top: 10px; font-size: 14px; color: var(--ay-gray); font-weight: 600; }
+    .sl-hours { width: 100%; margin-top: 30px; }
+    .sl-hours h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .6px; }
+    .sl-hbars { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 14px; align-items: end; height: 150px; }
+    .sl-hb { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+    .sl-hb i { display: block; width: 100%; border-radius: 5px 5px 0 0; background: color-mix(in srgb, var(--ay-primary) 45%, white); }
+    .sl-hb.hot i { background: var(--ay-dark); }
+    .sl-hb em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--ay-text); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .sl-hlab { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 14px; margin-top: 6px; border-top: 1px solid var(--ay-line); padding-top: 6px; }
+    .sl-hlab span { text-align: center; font-size: 12px; color: var(--ay-gray); }
+
+    /* 3 · funnel */
+    .sl-fn { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+    .sl-fh, .sl-fr { display: grid; grid-template-columns: 290px 56px minmax(0, 1fr) 96px; align-items: center; gap: 14px; }
+    .sl-fh { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--ay-light); font-weight: 700; }
+    .sl-fh span:last-child, .sl-fr .sl-cv { text-align: right; }
+    .sl-fr .sl-lb { font-size: 15px; font-weight: 600; color: var(--ay-text); }
+    .sl-fr .sl-lb small { color: var(--ay-gray); font-weight: 700; }
+    .sl-fr .sl-ct { font-size: 20px; font-weight: 800; color: var(--ay-dark); text-align: right; font-variant-numeric: tabular-nums; }
+    .sl-fr .sl-bw { display: flex; justify-content: center; }
+    .sl-fr .sl-bw i { display: block; height: 28px; border-radius: 4px; background: var(--ay-primary); min-width: 6px; }
+    .sl-fr.pd .sl-bw i { background: var(--ay-dark); }
+    .sl-fr .sl-cv { font-size: 16px; font-weight: 700; color: var(--ay-text); font-variant-numeric: tabular-nums; }
+    .sl-fr .sl-cv.lo { color: var(--kpi-down); }
+    .sl-leg { display: flex; gap: 22px; font-size: 12px; color: var(--ay-gray); margin-top: 6px; }
+    .sl-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+    /* 4 · drop points */
+    .sl-dg { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 44px; width: 100%; align-items: center; }
+    .sl-dl { display: flex; flex-direction: column; gap: 10px; }
+    .sl-dp { display: grid; grid-template-columns: 34px 120px minmax(0, 1fr); gap: 14px; align-items: center; background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 12px; padding: 11px 16px; }
+    .sl-dp > i { width: 30px; height: 30px; border-radius: 50%; background: var(--ay-dark); color: #fff; font-style: normal; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .sl-dp > b { font-size: 24px; font-weight: 800; color: var(--ay-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sl-dp h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--ay-text); }
+    .sl-dp p { margin: 2px 0 0; font-size: 12.5px; color: var(--ay-gray); line-height: 1.35; }
+    .sl-qc { background: #fff; border: 1px solid var(--ay-line); border-radius: 14px; padding: 18px 18px 14px; box-shadow: var(--shadow-sm); }
+    .sl-qc h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .6px; }
+    .sl-qb { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 190px; align-items: end; }
+    .sl-qb .sl-hb i { border-radius: 4px 4px 0 0; }
+    .sl-qb .sl-hb.st i { background: var(--ay-light); }
+    .sl-ql { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 6px; border-top: 1px solid var(--ay-line); padding-top: 6px; }
+    .sl-ql span { text-align: center; font-size: 10.5px; line-height: 1.25; color: var(--ay-gray); }
+    .sl-qn { margin: 12px 0 0; font-size: 12px; color: var(--ay-gray); line-height: 1.4; }
+    .sl-qn i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--ay-dark); margin-right: 6px; vertical-align: -1px; }
+
+    /* parcours · funnel canvas */
+    .pf { width: 100%; display: grid; grid-template-columns: 400px minmax(0,1fr) 118px 92px; column-gap: 14px; row-gap: 10px; align-items: stretch; }
+    .pf-h { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--ay-light); font-weight: 700; align-self: end; }
+    .pf-st { background: var(--ay-dark); color: #fff; border-radius: 6px; padding: 7px 16px; display: flex; flex-direction: column; justify-content: center; text-align: right; }
+    .pf-st b { font-size: 16px; font-weight: 800; line-height: 1.15; }
+    .pf-st small { font-size: 11.5px; color: rgba(255,255,255,.78); line-height: 1.25; margin-top: 2px; }
+    .pf-d { border: 1.5px solid var(--ay-line); background: var(--ay-bg-light); border-radius: 6px; padding: 6px 14px; font-size: 13px; line-height: 1.3; color: var(--ay-text); display: flex; flex-direction: column; justify-content: center; text-align: left; }
+    .pf-d code { font-size: 10.5px; color: var(--ay-gray); font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
+    .pf-n { border: 1.5px solid var(--ay-dark); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .pf-n b { font-size: 22px; font-weight: 800; color: var(--ay-dark); line-height: 1; font-variant-numeric: tabular-nums; }
+    .pf-n small { font-size: 10.5px; color: var(--ay-gray); margin-top: 3px; }
+    .pf-r { position: relative; }
+    .pf-r span { position: absolute; left: 0; right: 0; top: calc(-50% - 5px); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid; border-radius: 6px; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pf-r span small { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
+    .pf-r .ok { border-color: #3a9d5d; background: #eaf6ee; color: #1f6b3a; }
+    .pf-r .mid { border-color: #d99a2b; background: #fdf4e3; color: #8a5a06; }
+    .pf-r .bad { border-color: #d64545; background: #fdecec; color: #a12626; }
+    .pf.aar { grid-template-columns: 380px minmax(0,1fr) 104px 104px; row-gap: 7px; }
+    .pf.aar .pf-st { flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; padding: 5px 0 5px 16px; }
+    .pf.aar .pf-st b { font-size: 15px; } .pf.aar .pf-st small { font-size: 11px; } .pf.aar .pf-st > div { display: flex; flex-direction: column; text-align: right; }
+    .pf.aar .pf-st .pf-l { font-size: 26px; font-weight: 900; width: 46px; align-self: stretch; display: flex; align-items: center; justify-content: center; border-left: 2px solid rgba(255,255,255,.55); }
+    .pf.aar .pf-st.pfk { background: var(--ay-primary); }
+    .pf.aar .pf-st.side { background: #5b6b7d; }
+    .pf.aar .pf-d { font-size: 12.5px; padding: 5px 12px; }
+    .pf.aar .pf-n b { font-size: 20px; }
+    .pf.aar .pf-r span { font-size: 17px; line-height: 1.05; }
+    .pf.aar .pf-r span small { font-size: 8.5px; text-transform: none; letter-spacing: 0; font-weight: 600; text-align: center; }
+    .pf.aar .pf-r span { top: 0; }
+    .pf.aar .pf-r .nt { border-style: dashed; border-color: var(--ay-light); background: var(--ay-bg-light); color: var(--ay-text); }
+    .pf.aar .pf-st:not(:has(.pf-l)) { padding-right: 18px; }
+    .pf.aar .pf-sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: var(--ay-gray); margin: 4px 0 0; }
+    .pf.aar .pf-sep::before, .pf.aar .pf-sep::after { content: ""; flex: 1; border-top: 1.5px dashed var(--ay-light); }
+    .pf.arw .pf-r .pf-c { position: absolute; left: -12px; right: 0; top: calc(-50% - 7px - var(--x, 0px)); height: calc(100% + 7px + var(--x, 0px)); }
+    .pf.arw .pf-r .pf-c::before { content: ""; position: absolute; left: 0; width: 9px; top: 0; bottom: 0; border: 2px solid #9aa5b1; border-left: none; border-radius: 0 8px 8px 0; }
+    .pf.arw .pf-r .pf-c > span { top: 50%; left: 22px; right: 0; height: auto; transform: translateY(-50%); padding: 7px 4px; }
+    .pf.arw .pf-r .pf-c > span::before { content: ""; position: absolute; left: -14px; width: 12px; top: 50%; border-top: 2px solid #9aa5b1; }
+    /* listes compactes et réponses */
+    .cb { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+    .cb-r { display: grid; grid-template-columns: 300px minmax(0,1fr) 80px; gap: 14px; align-items: center; }
+    .cb-r .cb-l { font-size: 14px; font-weight: 600; color: var(--ay-text); text-align: left; }
+    .cb-r .cb-l small { color: var(--ay-gray); font-weight: 500; }
+    .cb-r .cb-b { height: 18px; border-radius: 4px; background: var(--ay-bg-subtle); overflow: hidden; }
+    .cb-r .cb-b i { display: block; height: 100%; background: var(--c, var(--ay-primary)); border-radius: 4px; }
+    .cb-r .cb-v { font-size: 17px; font-weight: 800; color: var(--ay-dark); text-align: right; font-variant-numeric: tabular-nums; }
+    .cb-r .cb-v small { font-size: 12px; font-weight: 600; color: var(--ay-gray); margin-left: 3px; }
+    .cb-r.mute .cb-l, .cb-r.mute .cb-v { color: var(--ay-gray); }
+    .ans { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; text-align: left; }
+    .ans-c { border: 1.5px solid var(--ay-line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+    .ans-c h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--ay-gray); }
+    .ans-c .ans-s { margin: 0 0 12px; font-size: 12px; color: var(--ay-gray); }
+    .ans-c .cb-r { grid-template-columns: 205px minmax(0,1fr) 40px; }
+    .st3 { display: flex; height: 22px; border-radius: 4px; overflow: hidden; gap: 2px; }
+    .st3 i { display: flex; align-items: center; justify-content: center; white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; }
+    .st3 .t { background: var(--ay-primary); } .st3 .t2 { background: color-mix(in srgb, var(--ay-primary) 55%, #fff); } .st3 .o { background: #b3bcc6; }
+    .ans-leg { display: flex; gap: 14px; margin-top: 10px; font-size: 11.5px; color: var(--ay-gray); }
+    .ans-leg span { display: flex; align-items: center; gap: 5px; } .ans-leg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .ans-k { display: flex; flex-direction: column; gap: 12px; }
+    .ans-k div { display: flex; align-items: baseline; gap: 12px; }
+    .ans-k b { font-size: 30px; font-weight: 900; color: var(--ay-dark); min-width: 118px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ans-k span { font-size: 14px; color: var(--ay-text); line-height: 1.35; }
+    .cb2 { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+    .cb2 .cb { gap: 4px; }
+    .cb2 .cb-r { grid-template-columns: 245px minmax(0,1fr) 40px; gap: 10px; }
+    .cb2 .cb-r .cb-l { font-size: 13px; }
+    .cb2 .cb-r .cb-b { height: 14px; }
+    .cb2 .cb-r .cb-v { font-size: 15px; }
+    .tg { display: grid; grid-template-columns: 240px 1fr; gap: 20px; width: 100%; align-items: start; }
+    .tg-k { background: #fff; border: 1px solid #e3e8ee; border-radius: 14px; padding: 18px 20px; }
+    .tg-k h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ay-gray); margin: 0 0 10px; }
+    .tg-k .big { font-size: 44px; font-weight: 800; color: var(--ay-dark); line-height: 1; }
+    .tg-k p { font-size: 13px; color: var(--ay-gray); margin: 6px 0 14px; }
+    .tg table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tg th { white-space: nowrap; text-align: left; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ay-gray); font-weight: 700; padding: 0 8px 8px; border-bottom: 2px solid #e3e8ee; }
+    .tg td { white-space: nowrap; padding: 4px 6px; border-bottom: 1px solid #eef1f4; vertical-align: middle; color: var(--ay-dark); }
+    .tg td b { display: block; font-size: 13px; } .tg td small { color: var(--ay-gray); font-size: 11px; }
+    .tg td.n { font-weight: 800; font-size: 15px; white-space: nowrap; } .tg td.n.up { color: var(--ay-primary); }
+    .tg td.q { color: var(--ay-primary); font-weight: 700; }
+    .tg td.sc { font-size: 12px; color: var(--ay-gray); }
+    .rl { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; width: 100%; }
+    .rl-c { background: #fff; border: 1px solid #e3e8ee; border-radius: 14px; padding: 18px 20px; }
+    .rl-c h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ay-gray); margin: 0 0 4px; }
+    .rl-c .big { font-size: 46px; font-weight: 800; color: var(--ay-dark); line-height: 1.05; }
+    .rl-c .big.b { color: var(--ay-primary); }
+    .rl-c p { font-size: 13px; color: var(--ay-gray); margin: 4px 0 12px; line-height: 1.4; }
+    .rl-c ul { margin: 0; padding: 0; list-style: none; text-align: left; font-size: 13px; color: var(--ay-dark); line-height: 1.5; }
+    .rl-c li { padding-left: 14px; position: relative; margin-bottom: 4px; } .rl-c li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--ay-primary); }
+    .rl-c .cb-r { grid-template-columns: 92px minmax(0,1fr) 28px; gap: 8px; }
+    .rl-c .cb-r .cb-l { font-size: 13px; } .rl-c .cb-r .cb-v { font-size: 15px; }
+    .pr-k { display: flex; gap: 14px; width: 100%; margin-bottom: 14px; }
+    .pr-k > div { flex: 1; background: #fff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 10px 14px; text-align: left; }
+    .pr-k b { display: block; font-size: 30px; font-weight: 800; color: var(--ay-dark); line-height: 1.1; } .pr-k b.hi { color: var(--ay-primary); }
+    .pr-k span { font-size: 12px; color: var(--ay-gray); }
+    .pr-g { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; }
+    .pr-g figure { margin: 0; position: relative; }
+    .pr-g img { width: 100%; display: block; border-radius: 8px; border: 1px solid #e3e8ee; }
+    .pr-g figcaption { position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--c); border-radius: 4px; padding: 2px 6px; }
+    /* 5 · sources */
+    .sl-sr { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .sl-sw { display: grid; grid-template-columns: 450px minmax(0, 1fr) 150px; gap: 18px; align-items: center; }
+    .sl-sw .sl-sl { font-size: 16px; font-weight: 700; color: var(--ay-text); display: flex; gap: 10px; align-items: flex-start; }
+    .sl-sw .sl-sl > i { flex: none; width: 14px; height: 14px; border-radius: 4px; margin-top: 4px; background: var(--c); }
+    .sl-sw .sl-sl small { display: block; font-size: 12px; color: var(--ay-gray); font-weight: 500; margin-top: 2px; }
+    .sl-sw .sl-sb { background: var(--ay-bg-subtle); border-radius: 6px; height: 26px; }
+    .sl-sw .sl-sb i { display: block; height: 100%; border-radius: 6px; background: var(--c); width: var(--w); }
+    .sl-sw .sl-sv { font-size: 26px; font-weight: 800; color: var(--ay-dark); font-variant-numeric: tabular-nums; }
+    .sl-sw .sl-sv small { font-size: 13px; font-weight: 600; color: var(--ay-gray); margin-left: 6px; }
+
+    /* 6 · salesforce */
+    .sl-split { width: 100%; max-width: 760px; margin: 0 auto 28px; }
+    .sl-split .sl-sb2 { display: flex; height: 34px; border-radius: 8px; overflow: hidden; gap: 3px; }
+    .sl-split .sl-sb2 i { display: flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-weight: 800; font-size: 14px; }
+    .sl-split .sl-sb2 .nw { flex: 34; background: var(--ay-primary); }
+    .sl-split .sl-sb2 .kn { flex: 79; background: var(--ay-dark); }
+    .sl-split p { margin: 8px 0 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ay-gray); }
+    .sl-cards { display: flex; gap: 28px; justify-content: center; align-items: flex-start; width: 100%; }
+    .sl-cards .ay-sfm { width: 300px; zoom: 1.2; }
+    .sl-cards .ay-sfm-h small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-gray); }
+    .sl-cards .ay-sfc-ic.camp { background: var(--sf-campaign); }
+    .sl-cards .ay-sfm-r b.z { color: var(--kpi-down); }
+
+    /* 7 · issues */
+    .sl-is { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; }
+    .sl-ic { background: #fff; border: 1px solid var(--ay-line); border-radius: 14px; padding: 20px 20px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .sl-ic h3 { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 800; color: var(--ay-dark); display: flex; gap: 10px; align-items: flex-start; }
+    .sl-ic h3 svg { flex: none; width: 22px; height: 22px; color: var(--ay-primary); margin-top: 1px; }
+    .sl-ic dl { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+    .sl-ic dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .7px; font-weight: 800; color: var(--ay-light); }
+    .sl-ic dd { margin: 1px 0 0; font-size: 13px; line-height: 1.4; color: var(--ay-text); }
+    .sl-ic .sl-st { align-self: flex-start; margin-top: auto; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; border-radius: 10px; padding: 4px 11px; color: var(--kpi-up-text); background: var(--kpi-up-soft); }
+    .sl-ic .sl-st.fl { color: var(--ay-gray); background: var(--ay-bg-subtle); }
+
+    /* 8 · actions */
+    .sl-ac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; }
+    .sl-ak { background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; }
+    .sl-ak > i { width: 30px; height: 30px; border-radius: 50%; background: var(--ay-dark); color: #fff; font-style: normal; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .sl-ak h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--ay-text); }
+    .sl-ak p { margin: 0; font-size: 12.5px; color: var(--ay-gray); line-height: 1.4; }
+    .sl-ak .sl-mv { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--ay-line); padding-top: 9px; }
+    .sl-ak .sl-mv b { font-size: 14px; color: var(--ay-dark); font-weight: 800; }
+    .sl-ak .sl-mv span { font-size: 11px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+
+    /* 4 · conversions, funnel beside the meetings */
+    .sl-cg { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; width: 100%; align-items: start; }
+    .sl-fn-n .sl-fh, .sl-fn-n .sl-fr { grid-template-columns: 230px 48px minmax(0, 1fr) 80px; }
+    .sl-mt { background: #fff; border: 1px solid var(--ay-line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .sl-mt h3 { margin: 0; font-size: 13px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .6px; }
+    .sl-mc { border-left: 3px solid var(--ay-dark); padding-left: 12px; }
+    .sl-mc b { font-size: 15px; color: var(--ay-dark); font-weight: 800; }
+    .sl-mc span { margin-left: 8px; font-size: 11px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .5px; }
+    .sl-mc p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ay-text); }
+    .sl-mn { margin: 0; font-size: 12px; color: var(--ay-gray); line-height: 1.4; }
+
+    /* 5 · question by question */
+    .sl-qt { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .sl-qh, .sl-qr { display: grid; grid-template-columns: 170px minmax(0, 1fr) 50px 290px; gap: 16px; align-items: center; }
+    .sl-qh { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--ay-light); font-weight: 700; }
+    .sl-qq { font-size: 15px; font-weight: 600; color: var(--ay-text); }
+    .sl-qr.fin .sl-qq { font-weight: 800; color: var(--ay-dark); }
+    .sl-qbar { display: flex; height: 26px; width: var(--w); gap: 2px; }
+    .sl-qbar i { display: block; background: var(--ay-primary); border-radius: 4px 0 0 4px; }
+    .sl-qbar i:last-child { border-radius: 4px; }
+    .sl-qbar s { display: block; background: var(--kpi-down); border-radius: 0 4px 4px 0; text-decoration: none; }
+    .sl-qr.fin .sl-qbar i { background: var(--ay-dark); }
+    .sl-qv { font-size: 20px; font-weight: 800; color: var(--ay-dark); text-align: right; font-variant-numeric: tabular-nums; }
+    .sl-qd { font-size: 13px; color: var(--ay-gray); }
+    .sl-qd b { font-size: 18px; color: var(--kpi-down); font-weight: 800; }
+    .sl-qd.sl-q0 { color: var(--ay-light); font-size: 15px; font-weight: 700; }
+    .sl-qk { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--ay-text); background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 12px; padding: 12px 16px; }
+
+    /* 8 · six fixes */
+    .sl-is6 { grid-template-rows: auto auto; gap: 14px 18px; }
+    .sl-is6 .sl-ic { padding: 14px 16px; gap: 7px; }
+    .sl-is6 .sl-ic h3 { font-size: 15.5px; }
+    .sl-is6 .sl-ic h3 svg { width: 19px; height: 19px; }
+    .sl-is6 .sl-ic p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--ay-gray); }
+    .sl-is6 .sl-ic p.fx { color: var(--ay-text); }
+    .sl-is6 .sl-ic .sl-st { font-size: 10.5px; padding: 3px 10px; }
+  </style>
+</head>
+<body>
+
+  <nav class="chapter-nav">
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+    <div class="nav-header">
+      <div class="nav-logo"><img src="https://raw.githubusercontent.com/ayming-france/assets/main/logos/ayming-logo.png" alt="Ayming"></div>
+      <a class="nav-subtitle" href="https://sinistralite.ayming.fr" target="_blank">sinistralite.ayming.fr · les premiers jours</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Lancement</div>
+<div class="nav-item active" data-slide="0"><span class="nav-item-number">01</span>Couverture</div>
+<div class="nav-item" data-slide="1"><span class="nav-item-number">02</span>Les premiers jours</div>
+<div class="nav-item" data-slide="2"><span class="nav-item-number">03</span>Le funnel de l'outil</div>
+<div class="nav-item" data-slide="3"><span class="nav-item-number">04</span>Question par question</div>
+<div class="nav-item" data-slide="4"><span class="nav-item-number">05</span>D'où viennent les inscrits</div>
+<div class="nav-item" data-slide="5"><span class="nav-item-number">06</span>Qui fait l'autodiagnostic, par poste</div>
+<div class="nav-item" data-slide="6"><span class="nav-item-number">07</span>Qui fait l'autodiagnostic</div>
+<div class="nav-item" data-slide="7"><span class="nav-item-number">08</span>Ce qu'ils déclarent</div>
+<div class="nav-item" data-slide="8"><span class="nav-item-number">09</span>Les cibles</div>
+<div class="nav-item" data-slide="9"><span class="nav-item-number">10</span>Ce que Salesforce a reçu</div>
+<div class="nav-item" data-slide="10"><span class="nav-item-number">11</span>Le relais interne</div>
+<div class="nav-item" data-slide="11"><span class="nav-item-number">12</span>Ce qui a été corrigé</div>
+<div class="nav-item" data-slide="12"><span class="nav-item-number">13</span>Ce qu'il faut améliorer</div>
+<div class="nav-item" data-slide="13"><span class="nav-item-number">14</span>Prochain point</div>
+    </div>
+  </nav>
+
+  <div class="slide-counter"><span class="current">1</span>/10</div>
+
+  <main class="presentation">
+<section data-name="Couverture" class="slide cover active">
+      <div class="cover-layout">
+        <div class="cover-left">
+          <div class="cover-logo"><img src="https://raw.githubusercontent.com/ayming-france/assets/main/logos/ayming-logo.png" alt="Ayming"></div>
+          <h1 class="cover-title">sinistralite.ayming.fr<br>les premiers jours</h1>
+          <p class="cover-subtitle">Du 27 novembre au 10 décembre, du clic au rendez-vous</p>
+          <p class="cover-credit">José J Encarnación Saiter | Marketing France · 10 décembre 2026</p>
+        </div>
+        <div class="cover-right">
+          <img class="cover-image" src="https://ayming-france.github.io/assets/imagery/stock/unsplash-1521737711867-e3b97375f902-1000x1200.jpg" alt="Une équipe au travail autour d'une table">
+        </div>
+      </div>
+    </section>
+
+<section data-name="Les premiers jours" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">113 inscrits et 1 rendez-vous confirmé en quatorze jours</h1>
+<p class="slide-subtitle">Deux temps forts, le webinaire du 27 novembre, puis l'e-mail du 3 décembre.</p>
+<div class="sl-stats">
+  <div class="sl-stat ay-in" style="--d:.1s"><b>258<sup>*</sup></b><span>visiteurs</span></div>
+  <div class="sl-stat ay-in" style="--d:.2s"><b>113</b><span>inscrits</span></div>
+  <div class="sl-stat ay-in" style="--d:.3s"><b>56</b><span>autodiagnostics transmis</span></div>
+  <div class="sl-stat ay-in" style="--d:.4s"><b>1</b><span>rendez-vous confirmé dans Salesforce</span></div>
+</div>
+<div class="sl-hours ay-in" style="--d:.5s">
+  <h3>Visiteurs par jour</h3>
+  <div class="sl-hbars">
+    <div class="sl-hb hot"><em>133</em><i style="height:120px"></i></div>
+    <div class="sl-hb"><em>8</em><i style="height:7px"></i></div>
+    <div class="sl-hb"><em>3</em><i style="height:3px"></i></div>
+    <div class="sl-hb"><em>24</em><i style="height:22px"></i></div>
+    <div class="sl-hb"><em>14</em><i style="height:13px"></i></div>
+    <div class="sl-hb"><em>18</em><i style="height:16px"></i></div>
+    <div class="sl-hb hot"><em>57</em><i style="height:51px"></i></div>
+    <div class="sl-hb"><em>23</em><i style="height:21px"></i></div>
+    <div class="sl-hb"><em>2</em><i style="height:2px"></i></div>
+    <div class="sl-hb"><em>2</em><i style="height:2px"></i></div>
+    <div class="sl-hb"><em>12</em><i style="height:11px"></i></div>
+    <div class="sl-hb"><em>10</em><i style="height:9px"></i></div>
+    <div class="sl-hb"><em>10</em><i style="height:9px"></i></div>
+  </div>
+  <div class="sl-hlab"><span>27 nov.</span><span>28</span><span>29</span><span>30</span><span>1er déc.</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+</div>
+<p class="footnote"><b>*</b> GA4, du 27 novembre au 9 décembre, visiteurs qui acceptent les cookies. Inscrits, autodiagnostics et rendez-vous viennent de Salesforce, au 10 décembre, hors adresses Ayming et envois de test.</p>
+</div>
+</section>
+
+<section data-name="Le funnel de l'outil" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">113 inscrits, 56 autodiagnostics, 5 rappelés</h1>
+<p class="slide-subtitle">Le funnel de l'outil, puis le suivi commercial, du 27 novembre au 10 décembre.</p>
+<div class="pf aar arw">
+  <span class="pf-h">Étape</span><span class="pf-h">Ce qu'on compte</span><span class="pf-h" style="text-align:center">Nombre</span><span class="pf-h" style="text-align:center">Taux</span>
+  <div class="pf-st ay-in" style="--d:0.10s;margin-left:0px"><div><b>Visite</b><small>Combien arrivent sur le site de l'outil ?</small></div></div><div class="pf-d ay-in" style="--d:0.10s">Visiteurs de sinistralite.ayming.fr.<code>GA4</code></div><div class="pf-n ay-in" style="--d:0.10s"><b>258</b><small>visiteurs</small></div><div class="pf-r ay-in" style="--d:0.10s"></div>
+  <div class="pf-st ay-in" style="--d:0.18s;margin-left:18px"><div><b>Inscription</b><small>Combien s'inscrivent à l'outil ?</small></div></div><div class="pf-d ay-in" style="--d:0.18s">Prénom et e-mail envoyés.<code>Salesforce · campagne de l'outil</code></div><div class="pf-n ay-in" style="--d:0.18s"><b>113</b><small>inscrits</small></div><div class="pf-r ay-in" style="--d:0.18s"><div class="pf-c"><span class="mid">44&nbsp;%<small>des visiteurs</small></span></div></div>
+  <div class="pf-st ay-in" style="--d:0.26s;margin-left:36px"><div><b>Autodiagnostic</b><small>Combien terminent le questionnaire ?</small></div></div><div class="pf-d ay-in" style="--d:0.26s">Répondent aux six questions et transmettent leurs réponses.<code>Salesforce · « Téléchargement »</code></div><div class="pf-n ay-in" style="--d:0.26s"><b>56</b><small>autodiagnostics</small></div><div class="pf-r ay-in" style="--d:0.26s"><div class="pf-c"><span class="mid">50&nbsp;%<small>des inscrits</small></span></div></div>
+  <div class="pf-sep ay-in" style="--d:.35s">Suivi commercial</div>
+  <div class="pf-st ay-in" style="--d:0.34s;margin-left:54px"><div><b>Traitement</b><small>Combien sont rappelés par un commercial ?</small></div></div><div class="pf-d ay-in" style="--d:0.34s">Un appel ou un rendez-vous enregistré sur la fiche.<code>Salesforce · depuis le 27 novembre</code></div><div class="pf-n ay-in" style="--d:0.34s"><b>5</b><small>rappelés</small></div><div class="pf-r ay-in" style="--d:0.34s"><div class="pf-c" style="--x:26px"><span class="bad">9&nbsp;%<small>des autodiag. · goulot</small></span></div></div>
+  <div class="pf-st ay-in" style="--d:0.42s;margin-left:72px"><div><b>Rendez-vous</b><small>Combien obtiennent un rendez-vous ?</small></div></div><div class="pf-d ay-in" style="--d:0.42s">Rattaché à la campagne : WINFARM, 10 décembre.<code>Salesforce · événements</code></div><div class="pf-n ay-in" style="--d:0.42s"><b>1</b><small>rendez-vous</small></div><div class="pf-r ay-in" style="--d:0.42s"><div class="pf-c"><span class="mid">20&nbsp;%<small>des rappelés</small></span></div></div>
+</div>
+<p class="footnote">GA4 ne voit que les visiteurs qui acceptent les cookies. Salesforce au 10 décembre, hors adresses Ayming et envois de test. Traité veut dire un appel ou un rendez-vous enregistré depuis le 27 novembre, SAATI France exclu car son dossier précède le lancement. EBS Le Relais Bretagne et LEA NATURE, inscrits à l'outil, ont un rendez-vous rattaché à d'autres campagnes et ne sont pas comptés. Aucune opportunité liée à l'outil à ce jour.</p>
+</div>
+</section>
+
+<section data-name="Question par question" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">16 abandons sur 18 dès le début</h1>
+<p class="slide-subtitle">75 visiteurs démarrent le questionnaire, 57 le terminent.</p>
+<div class="sl-qt">
+  <div class="sl-qh"><span>Question</span><span>Visiteurs qui l'atteignent</span><span style="text-align:right">Nombre</span><span>Abandons</span></div>
+  <div class="sl-qr ay-in" style="--d:0.10s"><span class="sl-qq">Q1 · Secteur</span><div class="sl-qbar" style="--w:100.0%"><i style="flex:66"></i><s style="flex:9"></s></div><span class="sl-qv">75</span><span class="sl-qd"><b>9</b></span></div>
+  <div class="sl-qr ay-in" style="--d:0.18s"><span class="sl-qq">Q2 · Effectif</span><div class="sl-qbar" style="--w:88.0%"><i style="flex:64"></i><s style="flex:2"></s></div><span class="sl-qv">66</span><span class="sl-qd"><b>2</b></span></div>
+  <div class="sl-qr ay-in" style="--d:0.26s"><span class="sl-qq">Q3 · Accidents</span><div class="sl-qbar" style="--w:85.3%"><i style="flex:59"></i><s style="flex:5"></s></div><span class="sl-qv">64</span><span class="sl-qd"><b>5</b></span></div>
+  <div class="sl-qr ay-in" style="--d:0.34s"><span class="sl-qq">Q4 · Arrêts</span><div class="sl-qbar" style="--w:78.7%"><i style="flex:57"></i><s style="flex:2"></s></div><span class="sl-qv">59</span><span class="sl-qd"><b>2</b></span></div>
+  <div class="sl-qr ay-in" style="--d:0.42s"><span class="sl-qq">Q5 · Maladies pro.</span><div class="sl-qbar" style="--w:76.0%"><i style="flex:1"></i></div><span class="sl-qv">57</span><span class="sl-qd sl-q0">0</span></div>
+  <div class="sl-qr ay-in" style="--d:0.50s"><span class="sl-qq">Q6 · Pratiques</span><div class="sl-qbar" style="--w:76.0%"><i style="flex:1"></i></div><span class="sl-qv">57</span><span class="sl-qd sl-q0">0</span></div>
+  <div class="sl-qr fin ay-in" style="--d:.58s"><span class="sl-qq">Terminent</span><div class="sl-qbar" style="--w:76.0%"><i style="flex:1"></i></div><span class="sl-qv">57</span><span class="sl-qd"></span></div>
+  <div class="sl-leg"><span><i style="background:var(--ay-primary)"></i>Passent à la question suivante</span><span><i style="background:var(--kpi-down)"></i>Abandonnent</span></div>
+</div>
+<p class="sl-qk ay-in" style="--d:.66s">La question 1, le secteur, perd 9 visiteurs à elle seule. Passé la question 4, plus personne n'abandonne.</p>
+<p class="footnote">GA4, du 27 novembre au 10 décembre. Un abandon est un visiteur qui démarre le questionnaire sans jamais le terminer, placé à la première question à laquelle il n'a pas répondu.</p>
+</div>
+</section>
+
+<section data-name="D'où viennent les inscrits" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">Le webinaire amène 42&nbsp;% des inscrits</h1>
+<p class="slide-subtitle" style="margin-bottom:22px">113 inscrits dans Salesforce, avec entre parenthèses ceux qui ont transmis leur autodiagnostic.</p>
+<div class="sl-sr">
+  <div class="sl-sw ay-in" style="--d:0.10s"><div class="sl-sl" style="--c:var(--src-web)"><i></i><div>Webinaire (Webikeo)<small>webikeo / affiliate · 2026-wbn-outil-sinistralite-atmp, 2026-wbn-dat</small></div></div><div class="sl-sb" style="--c:var(--src-web)"><i style="--w:100.0%"></i></div><div class="sl-sv">48<small>(30)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.18s"><div class="sl-sl" style="--c:var(--kpi-up-text)"><i></i><div>E-mail<small>promotional / email · 2026-eml-outil-sinistralite, 2026-wht-guide-visites-medicales</small></div></div><div class="sl-sb" style="--c:var(--kpi-up-text)"><i style="--w:54.2%"></i></div><div class="sl-sv">26<small>(7)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.26s"><div class="sl-sl" style="--c:var(--tint-slate)"><i></i><div>Accès direct<small>direct / (none)</small></div></div><div class="sl-sb" style="--c:var(--tint-slate)"><i style="--w:25.0%"></i></div><div class="sl-sv">12<small>(7)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.34s"><div class="sl-sl" style="--c:var(--ay-primary)"><i></i><div>Blog et site ayming.fr<small>ayming / referral · 2026-blg-outil-sinistralite, 2026-ref-outil-atmp</small></div></div><div class="sl-sb" style="--c:var(--ay-primary)"><i style="--w:20.8%"></i></div><div class="sl-sv">10<small>(7)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.42s"><div class="sl-sl" style="--c:var(--ay-dark)"><i></i><div>Recherche Google<small>google / organic</small></div></div><div class="sl-sb" style="--c:var(--ay-dark)"><i style="--w:18.8%"></i></div><div class="sl-sv">9<small>(2)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.50s"><div class="sl-sl" style="--c:var(--src-share)"><i></i><div>Signature et partages<small>1 signature e-mail Ayming, 2 LinkedIn, 2 rapports partagés (lien, Teams)</small></div></div><div class="sl-sb" style="--c:var(--src-share)"><i style="--w:10.4%"></i></div><div class="sl-sv">5<small>(3)</small></div></div>
+  <div class="sl-sw ay-in" style="--d:0.58s"><div class="sl-sl" style="--c:var(--ay-gray)"><i></i><div>IA<small>chatgpt / llm, vertex-ai / llm</small></div></div><div class="sl-sb" style="--c:var(--ay-gray)"><i style="--w:6.3%"></i></div><div class="sl-sv">3<small>(0)</small></div></div>
+</div>
+<p class="sl-qk ay-in" style="--d:.7s">63&nbsp;% des inscrits du webinaire transmettent leur autodiagnostic, contre 27&nbsp;% pour l'e-mail, plus récent.<br>Au 8 décembre, 52 des 188 participants au webinaire s'étaient inscrits.</p>
+<p class="footnote">UTM des membres de la campagne Salesforce, au 10 décembre.</p>
+</div>
+</section>
+
+<section data-name="Qui fait l'autodiagnostic, par poste" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">Un autodiagnostic sur deux vient des RH</h1>
+<p class="slide-subtitle" style="margin-bottom:16px">Les 56 personnes qui l'ont transmis, par poste.</p>
+<div class="cb2">
+  <div class="cb">
+    <div class="cb-r ay-in" style="--d:0.05s"><span class="cb-l">Responsable RH</span><div class="cb-b"><i style="width:100.0%;--c:var(--ay-primary)"></i></div><span class="cb-v">15</span></div>
+    <div class="cb-r ay-in" style="--d:0.07s"><span class="cb-l">Responsable Prévention</span><div class="cb-b"><i style="width:33.3%;--c:var(--kpi-up-text)"></i></div><span class="cb-v">5</span></div>
+    <div class="cb-r ay-in" style="--d:0.09s"><span class="cb-l">Directeur Hygiène et Sécurité</span><div class="cb-b"><i style="width:26.7%;--c:var(--kpi-up-text)"></i></div><span class="cb-v">4</span></div>
+    <div class="cb-r ay-in" style="--d:0.11s"><span class="cb-l">Assistant RH</span><div class="cb-b"><i style="width:26.7%;--c:var(--ay-primary)"></i></div><span class="cb-v">4</span></div>
+    <div class="cb-r ay-in" style="--d:0.13s"><span class="cb-l">Directeur Ressources Humaines</span><div class="cb-b"><i style="width:20.0%;--c:var(--ay-primary)"></i></div><span class="cb-v">3</span></div>
+    <div class="cb-r ay-in" style="--d:0.15s"><span class="cb-l">Gestionnaire RH</span><div class="cb-b"><i style="width:20.0%;--c:var(--ay-primary)"></i></div><span class="cb-v">3</span></div>
+    <div class="cb-r ay-in" style="--d:0.17s"><span class="cb-l">Responsable Paie</span><div class="cb-b"><i style="width:20.0%;--c:var(--src-web)"></i></div><span class="cb-v">3</span></div>
+    <div class="cb-r ay-in" style="--d:0.19s"><span class="cb-l">Ingénieur Sécurité</span><div class="cb-b"><i style="width:13.3%;--c:var(--kpi-up-text)"></i></div><span class="cb-v">2</span></div>
+    <div class="cb-r ay-in" style="--d:0.21s"><span class="cb-l">Gestionnaire Paie</span><div class="cb-b"><i style="width:13.3%;--c:var(--src-web)"></i></div><span class="cb-v">2</span></div>
+    <div class="cb-r ay-in" style="--d:0.23s"><span class="cb-l">Directeur Général</span><div class="cb-b"><i style="width:13.3%;--c:var(--ay-dark)"></i></div><span class="cb-v">2</span></div>
+    <div class="cb-r ay-in" style="--d:0.25s"><span class="cb-l">Responsable SIRH</span><div class="cb-b"><i style="width:13.3%;--c:var(--ay-primary)"></i></div><span class="cb-v">2</span></div>
+  </div>
+  <div class="cb">
+    <div class="cb-r ay-in" style="--d:0.27s"><span class="cb-l">Responsable Qualité Vie Travail</span><div class="cb-b"><i style="width:6.7%;--c:var(--kpi-up-text)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.29s"><span class="cb-l">Directeur Prévention</span><div class="cb-b"><i style="width:6.7%;--c:var(--kpi-up-text)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.31s"><span class="cb-l">Contrôleur de Gestion Sociale</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-primary)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.33s"><span class="cb-l">Directeur d'Usine</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-dark)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.35s"><span class="cb-l">Directeur Administratif Comptable</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-dark)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.37s"><span class="cb-l">Responsable CSP Paie</span><div class="cb-b"><i style="width:6.7%;--c:var(--src-web)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.39s"><span class="cb-l">Directeur des Affaires Sociales</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-primary)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.41s"><span class="cb-l">Assistant de Direction</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-dark)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.43s"><span class="cb-l">Directeur de Filiale</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-dark)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r ay-in" style="--d:0.45s"><span class="cb-l">Président</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-dark)"></i></div><span class="cb-v">1</span></div>
+    <div class="cb-r mute ay-in" style="--d:0.47s"><span class="cb-l">Responsable Qualité</span><div class="cb-b"><i style="width:6.7%;--c:var(--ay-light)"></i></div><span class="cb-v">1</span></div>
+  </div>
+</div>
+<div class="ans-leg" style="justify-content:center"><span><i style="background:var(--ay-primary)"></i>RH · 29</span><span><i style="background:var(--kpi-up-text)"></i>Prévention, santé et sécurité · 13</span><span><i style="background:var(--ay-dark)"></i>Direction · 7</span><span><i style="background:var(--src-web)"></i>Paie · 6</span><span><i style="background:var(--ay-light)"></i>Qualité · 1</span></div>
+<p class="footnote">Champ Position des Leads et Contacts membres « Téléchargement » de la campagne, au 10 décembre, hors adresses Ayming et envois de test. Les 56 ont tous un poste renseigné.</p>
+</div>
+</section>
+
+<section data-name="Qui fait l'autodiagnostic" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">L'industrie et le transport en tête</h1>
+<p class="slide-subtitle" style="margin-bottom:18px">Les réponses aux deux premières questions, le secteur et l'effectif.</p>
+<div class="ans">
+  <div class="ans-c ay-in" style="--d:.1s"><h3>Secteur</h3><p class="ans-s">Les 56 autodiagnostics, par section du code NAF.</p>
+<div class="cb">
+    <div class="cb-r"><span class="cb-l">Industrie</span><div class="cb-b"><i style="width:100.0%;--c:var(--ay-dark)"></i></div><span class="cb-v">17</span></div>
+    <div class="cb-r"><span class="cb-l">Transport et entreposage</span><div class="cb-b"><i style="width:52.9%;--c:var(--ay-dark)"></i></div><span class="cb-v">9</span></div>
+    <div class="cb-r"><span class="cb-l">Commerce</span><div class="cb-b"><i style="width:35.3%;--c:var(--ay-dark)"></i></div><span class="cb-v">6</span></div>
+    <div class="cb-r"><span class="cb-l">Construction</span><div class="cb-b"><i style="width:35.3%;--c:var(--ay-dark)"></i></div><span class="cb-v">6</span></div>
+    <div class="cb-r"><span class="cb-l">Services aux entreprises</span><div class="cb-b"><i style="width:29.4%;--c:var(--ay-dark)"></i></div><span class="cb-v">5</span></div>
+    <div class="cb-r"><span class="cb-l">Finance et immobilier</span><div class="cb-b"><i style="width:23.5%;--c:var(--ay-dark)"></i></div><span class="cb-v">4</span></div>
+    <div class="cb-r"><span class="cb-l">Autres secteurs</span><div class="cb-b"><i style="width:52.9%;--c:var(--ay-light)"></i></div><span class="cb-v">9</span></div>
+</div></div>
+  <div class="ans-c ay-in" style="--d:.25s"><h3>Effectif</h3><p class="ans-s">37 des 56 autodiagnostics, en salariés. Les 19 du 27 novembre, refusés par Pardot, ont perdu leur effectif.</p>
+<div class="cb">
+    <div class="cb-r"><span class="cb-l">Moins de 50</span><div class="cb-b"><i style="width:25.0%;--c:var(--ay-primary)"></i></div><span class="cb-v">4</span></div>
+    <div class="cb-r"><span class="cb-l">50 à 249</span><div class="cb-b"><i style="width:100.0%;--c:var(--ay-primary)"></i></div><span class="cb-v">16</span></div>
+    <div class="cb-r"><span class="cb-l">250 à 999</span><div class="cb-b"><i style="width:62.5%;--c:var(--ay-primary)"></i></div><span class="cb-v">10</span></div>
+    <div class="cb-r"><span class="cb-l">1 000 et plus</span><div class="cb-b"><i style="width:43.8%;--c:var(--ay-primary)"></i></div><span class="cb-v">7</span></div>
+</div>
+<p class="ans-s" style="margin:14px 0 0">26 des 37 ont entre 50 et 999 salariés.</p></div>
+</div>
+<p class="footnote">Résumé du diagnostic enregistré dans la Description des Leads et Contacts, au 10 décembre. Les 19 autodiagnostics du 27 novembre refusés par Pardot n'ont gardé que leur secteur. « Autres secteurs » regroupe conseil, santé, enseignement, information et autres services.</p>
+</div>
+</section>
+
+<section data-name="Ce qu'ils déclarent" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">60&nbsp;% ont plus d'accidents que leur secteur</h1>
+<p class="slide-subtitle" style="margin-bottom:18px">Les réponses des 37 autodiagnostics complets, sur la sinistralité et les pratiques.</p>
+<div class="ans">
+  <div class="ans-c ay-in" style="--d:.1s"><h3>Leur sinistralité</h3><p class="ans-s">Leur indice de fréquence, calculé sur l'effectif et les accidents avec arrêt.</p>
+    <div style="margin-bottom:12px"><div class="cb-l" style="font-size:14px;font-weight:600;margin-bottom:4px;text-align:left">Indice de fréquence des accidents, face à leur secteur</div><div class="st3"><i class="t" style="flex:21">21</i><i class="o" style="flex:14">14</i></div></div>
+    <div style="margin-bottom:12px"><div class="cb-l" style="font-size:14px;font-weight:600;margin-bottom:4px;text-align:left">Face aux entreprises de même taille</div><div class="st3"><i class="t" style="flex:20">20</i><i class="o" style="flex:15">15</i></div></div>
+    <div class="ans-leg"><span><i style="background:var(--ay-primary)"></i>Au-dessus de la référence</span><span><i style="background:#b3bcc6"></i>En dessous</span></div>
+    <p class="ans-s" style="margin:12px 0 0">En médiane, 11 accidents avec arrêt par an.</p></div>
+  <div class="ans-c ay-in" style="--d:.25s"><h3>Leurs pratiques</h3><p class="ans-s">Question 6, sur les trois pratiques de gestion du risque AT/MP.</p>
+    <div style="margin-bottom:12px"><div class="cb-l" style="font-size:14px;font-weight:600;margin-bottom:4px;text-align:left">Réserves motivées</div><div class="st3"><i class="t" style="flex:1">1</i><i class="t2" style="flex:5">5</i><i class="o" style="flex:31">31</i></div></div>
+    <div style="margin-bottom:12px"><div class="cb-l" style="font-size:14px;font-weight:600;margin-bottom:4px;text-align:left">Suivi des arrêts de plus de 45 jours</div><div class="st3"><i class="t" style="flex:10">10</i><i class="o" style="flex:27">27</i></div></div>
+    <div style="margin-bottom:12px"><div class="cb-l" style="font-size:14px;font-weight:600;margin-bottom:4px;text-align:left">Rapprochement des IJ</div><div class="st3"><i class="t" style="flex:5">5</i><i class="t2" style="flex:9">9</i><i class="o" style="flex:23">23</i></div></div>
+    <div class="ans-leg"><span><i style="background:var(--ay-primary)"></i>Non</span><span><i style="background:color-mix(in srgb, var(--ay-primary) 55%, #fff)"></i>Ne sait pas</span><span><i style="background:#b3bcc6"></i>Oui</span></div>
+    <p class="ans-s" style="margin:12px 0 0">Le rapprochement des IJ est la pratique la moins sûre, 14 sur 37 répondent non ou ne savent pas.</p></div>
+</div>
+<p class="footnote">Résumé du diagnostic enregistré dans la Description des Leads et Contacts, au 10 décembre. Indice de fréquence calculé par l'outil sur les réponses, comparé aux données de l'Assurance Maladie ; 2 des 37 n'en ont pas, faute d'accident déclaré.</p>
+</div>
+</section>
+
+<section data-name="Les cibles" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">9 entreprises déclarent 20 accidents ou plus</h1>
+<p class="slide-subtitle" style="margin-bottom:16px">Les autodiagnostics complets classés par accidents avec arrêt sur douze mois.</p>
+<div class="tg">
+  <div class="tg-k ay-in" style="--d:.05s"><h3>Accidents avec arrêt par an</h3>
+    <div class="st3" style="height:26px"><i class="t" style="flex:9">9</i><i class="t2" style="flex:20">20</i><i class="o" style="flex:8">8</i></div>
+    <div class="ans-leg" style="flex-wrap:wrap;gap:6px 12px"><span><i style="background:var(--ay-primary)"></i>20 ou plus</span><span><i style="background:color-mix(in srgb, var(--ay-primary) 55%, #fff)"></i>5 à 19</span><span><i style="background:#b3bcc6"></i>Moins de 5</span></div>
+    <div class="big" style="margin-top:18px">346<span style="font-size:20px;color:var(--ay-gray)"> / 551</span></div>
+    <p>accidents déclarés viennent de ces 9 entreprises, sur les 37.</p>
+    <div class="big">6</div>
+    <p style="margin-bottom:0">des 9 sont encore dans la file marketing, sans commercial attribué.</p></div>
+  <table class="ay-in" style="--d:.1s">
+    <tr><th>Entreprise et poste</th><th>Secteur</th><th>Salariés</th><th>AT</th><th>Indice vs secteur</th><th>Suivi</th></tr>
+<tr class="ay-in" style="--d:0.08s"><td><b>Schindler</b><small>Ingénieur Sécurité</small></td><td class="sc">Travaux d'isolation</td><td>2 800</td><td class="n">62</td><td class="n">22,1 <small>vs 41,9</small></td><td class="q">En file marketing</td></tr>
+<tr class="ay-in" style="--d:0.12s"><td><b>Sogena</b><small>Directeur Hygiène et Sécurité</small></td><td class="sc">Manutention portuaire</td><td>292</td><td class="n">56</td><td class="n up">191,8 <small>vs 75,7</small></td><td class="q">En file · hors cible</td></tr>
+<tr class="ay-in" style="--d:0.16s"><td><b>RATP</b><small>Responsable Prévention</small></td><td class="sc">Transport ferroviaire</td><td>2 500</td><td class="n">50</td><td class="n">20,0 <small>vs 22,8</small></td><td class="q">En file marketing</td></tr>
+<tr class="ay-in" style="--d:0.20s"><td><b>Dheh</b><small>Président</small></td><td class="sc">Routes et autoroutes</td><td>1 500</td><td class="n">50</td><td class="n up">33,3 <small>vs 18,7</small></td><td class="q">En file marketing</td></tr>
+<tr class="ay-in" style="--d:0.24s"><td><b>SAH Leduc</b><small>Gestionnaire Paie</small></td><td class="sc">Matériel de levage</td><td>215</td><td class="n">30</td><td class="n up">139,5 <small>vs 25,7</small></td><td>Commercial attribué</td></tr>
+<tr class="ay-in" style="--d:0.28s"><td><b>EBS Le Relais Bretagne</b><small>Assistant RH</small></td><td class="sc">Commerce de déchets</td><td>180</td><td class="n">30</td><td class="n up">166,7 <small>vs 42,3</small></td><td>Commercial · RDV</td></tr>
+<tr class="ay-in" style="--d:0.32s"><td><b>Crédit Agricole IDF</b><small>Ingénieur Sécurité</small></td><td class="sc">Banque</td><td>3 928</td><td class="n">27</td><td class="n up">6,9 <small>vs 3,5</small></td><td>Commercial attribué</td></tr>
+<tr class="ay-in" style="--d:0.36s"><td><b>VS</b><small>Responsable Paie</small></td><td class="sc">Verre plat</td><td>390</td><td class="n">21</td><td class="n up">53,8 <small>vs 43,3</small></td><td class="q">En file marketing</td></tr>
+<tr class="ay-in" style="--d:0.40s"><td><b>Scordel</b><small>DRH</small></td><td class="sc">Activités hospitalières</td><td>400</td><td class="n">20</td><td class="n up">50,0 <small>vs 25,3</small></td><td class="q">En file marketing</td></tr>
+  </table>
+</div>
+<p class="footnote">Autodiagnostics enregistrés dans Salesforce au 10 décembre. AT, accidents du travail avec arrêt sur douze mois, déclarés par l'entreprise. Indice de fréquence calculé par l'outil, comparé à celui du secteur. Entreprise, nom sur la fiche Salesforce, saisi par l'inscrit si la fiche est nouvelle. Secteur, code NAF choisi dans l'outil. Sogena, classé hors cible en juin 2025 sur l'offre risque professionnel, potentiel jugé faible, avec 24 salariés sur la fiche contre 292 déclarés dans l'outil.</p>
+</div>
+</section>
+
+<section data-name="Ce que Salesforce a reçu" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">Ce que Salesforce a reçu</h1>
+<div class="sl-split ay-in" style="--d:.1s">
+  <div class="sl-sb2"><i class="nw">34</i><i class="kn">79</i></div>
+  <p><span>34 personnes nouvelles dans la base</span><span>79 déjà connues</span></p>
+</div>
+<div class="sl-cards">
+  <div class="ay-sfm ay-in" style="--d:.2s">
+    <div class="ay-sfm-h"><span class="ay-sfc-ic lead"><i data-lucide="user-plus"></i></span><div><small>Lead</small><div class="ay-sfm-n">67 Leads</div></div></div>
+    <div class="ay-sfm-b">
+      <div class="ay-sfm-r"><span>Statut Subscriber</span><b>39</b></div>
+      <div class="ay-sfm-r"><span>Sans propriétaire (FR MKG LEAD QUEUE)</span><b class="z">48</b></div>
+      <div class="ay-sfm-r"><span>File FR DATA MKG QUEUE</span><b>2</b></div>
+    </div>
+  </div>
+  <div class="ay-sfm ay-in" style="--d:.35s">
+    <div class="ay-sfm-h"><span class="ay-sfc-ic contact"><i data-lucide="contact"></i></span><div><small>Contact</small><div class="ay-sfm-n">46 Contacts</div></div></div>
+    <div class="ay-sfm-b">
+      <div class="ay-sfm-r"><span>Chez des clients</span><b>30</b></div>
+      <div class="ay-sfm-r"><span>Prospects</span><b>13</b></div>
+      <div class="ay-sfm-r"><span>Anciens clients</span><b>3</b></div>
+    </div>
+  </div>
+  <div class="ay-sfm ay-in" style="--d:.5s">
+    <div class="ay-sfm-h"><span class="ay-sfc-ic camp"><i data-lucide="megaphone"></i></span><div><small>Campagne</small><div class="ay-sfm-n">FR 2026 - WHT - Diagnostic sinistralité AT/MP</div></div></div>
+    <div class="ay-sfm-b">
+      <div class="ay-sfm-r"><span>Membres « Inscription outil »</span><b>57</b></div>
+      <div class="ay-sfm-r"><span>Membres « Téléchargement »</span><b>56</b></div>
+      <div class="ay-sfm-r"><span>Rendez-vous</span><b>1</b></div>
+      <div class="ay-sfm-r"><span>Opportunités</span><b>0</b></div>
+    </div>
+  </div>
+</div>
+<p class="footnote">Membres de la campagne au 10 décembre, hors adresses Ayming et envois de test. Leads lus par leur statut et leur propriétaire, Contacts par le type de leur compte. Cinq inscrits France venus de l'e-mail sont dans Pardot mais pas encore dans la campagne.</p>
+</div>
+</section>
+
+<section data-name="Le relais interne" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">10 publications pour 965 salariés en France</h1>
+<p class="slide-subtitle" style="margin-bottom:14px">Les publications #SinistraliteATMP après la demande de partage du 27 novembre aux équipes commerce et conseil RH.</p>
+<div class="pr-k">
+  <div><b>965</b><span>salariés Ayming en France sur LinkedIn</span></div>
+  <div><b>12</b><span>listes d'équipes sollicitées le 27 novembre</span></div>
+  <div><b class="hi">3</b><span>commerciaux ont publié, sur 142 en France</span></div>
+  <div><b class="hi">2</b><span>experts ont publié, sur 154 consultants</span></div>
+  <div><b class="hi">5</b><span>publications viennent du marketing</span></div>
+</div>
+<div class="pr-g">
+  <figure class="ay-in" style="--d:0.10s;--c:var(--ay-dark)"><img src="linkedin/p01.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Commerce</figcaption></figure>
+  <figure class="ay-in" style="--d:0.13s;--c:var(--ay-dark)"><img src="linkedin/p02.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Commerce</figcaption></figure>
+  <figure class="ay-in" style="--d:0.16s;--c:var(--ay-dark)"><img src="linkedin/p03.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Commerce</figcaption></figure>
+  <figure class="ay-in" style="--d:0.19s;--c:var(--kpi-up-text)"><img src="linkedin/p04.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Expert</figcaption></figure>
+  <figure class="ay-in" style="--d:0.22s;--c:var(--kpi-up-text)"><img src="linkedin/p05.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Expert</figcaption></figure>
+  <figure class="ay-in" style="--d:0.25s;--c:var(--ay-primary)"><img src="linkedin/p06.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Marketing</figcaption></figure>
+  <figure class="ay-in" style="--d:0.28s;--c:var(--ay-primary)"><img src="linkedin/p07.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Marketing</figcaption></figure>
+  <figure class="ay-in" style="--d:0.31s;--c:var(--ay-primary)"><img src="linkedin/p08.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Marketing</figcaption></figure>
+  <figure class="ay-in" style="--d:0.34s;--c:var(--ay-primary)"><img src="linkedin/p09.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Marketing</figcaption></figure>
+  <figure class="ay-in" style="--d:0.37s;--c:var(--ay-primary)"><img src="linkedin/p10.jpg" alt="Publication LinkedIn #SinistraliteATMP"><figcaption>Marketing</figcaption></figure>
+</div>
+<p class="footnote">Recherche LinkedIn #SinistraliteATMP au 10 décembre, toutes les publications trouvées. Salariés, commerciaux et consultants comptés sur la page LinkedIn d'Ayming, membres vivant en France, métier déclaré par chacun.</p>
+</div>
+</section>
+
+<section data-name="Ce qui a été corrigé" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">Six problèmes corrigés depuis le lancement</h1>
+<div class="sl-is sl-is6" style="margin-top:18px">
+  <div class="sl-ic ay-in" style="--d:.1s">
+    <h3><i data-lucide="mail-x"></i>19 autodiagnostics bloqués par Pardot</h3>
+    <p>Pardot exigeait la case d'accord que l'outil laisse facultative, et refusait l'envoi sans rien dire.</p>
+    <p class="fx">Seul l'e-mail est obligatoire. Les 19 personnes ont été récupérées le 30 novembre et comptent parmi les 56 autodiagnostics. Leurs réponses, restées dans leur navigateur, manquent, d'où 37 réponses complètes.</p>
+    <span class="sl-st">Corrigé le 28 nov.</span>
+  </div>
+  <div class="sl-ic ay-in" style="--d:.18s">
+    <h3><i data-lucide="link-2-off"></i>UTM partenaire copiée par erreur</h3>
+    <p>Des inscrits venus du blog ayming.fr étaient attribués au partenaire AREA.</p>
+    <p class="fx">Liens remis en ayming / referral, sources corrigées dans Pardot et Salesforce, puis sur les membres de la campagne le 8 décembre.</p>
+    <span class="sl-st">Corrigé le 28 nov.</span>
+  </div>
+  <div class="sl-ic ay-in" style="--d:.26s">
+    <h3><i data-lucide="bar-chart-3"></i>Inscriptions sous-comptées dans GA4</h3>
+    <p>Fin novembre, 8 inscriptions dans GA4 contre 67 dans Pardot, car l'événement n'est actif que depuis le 27 novembre à 12&nbsp;h&nbsp;51.</p>
+    <p class="fx">Les inscriptions et les conversions se comptent dans Salesforce. GA4 mesure le parcours dans l'outil.</p>
+    <span class="sl-st fl">Lecture dans Salesforce</span>
+  </div>
+  <div class="sl-ic ay-in" style="--d:.34s">
+    <h3><i data-lucide="user-x"></i>Tests internes dans les listes</h3>
+    <p>Les tests des collègues entraient dans les listes de relance Pardot.</p>
+    <p class="fx">Une adresse Ayming n'envoie plus rien à Pardot, sauf une adresse de test.</p>
+    <span class="sl-st">Corrigé le 27 nov.</span>
+  </div>
+  <div class="sl-ic ay-in" style="--d:.42s">
+    <h3><i data-lucide="user-check"></i>Noms inconnus dans Salesforce</h3>
+    <p>Les inscrits arrivaient sans nom, en [[Unknown]].</p>
+    <p class="fx">Le nom est lu dans l'adresse e-mail quand elle le prouve.</p>
+    <span class="sl-st">Corrigé le 27 nov.</span>
+  </div>
+  <div class="sl-ic ay-in" style="--d:.5s">
+    <h3><i data-lucide="phone"></i>Pas de numéro pour rappeler</h3>
+    <p>L'autodiagnostic ne demandait pas de téléphone.</p>
+    <p class="fx">Le téléphone est demandé à l'étape de contact et arrive sur la fiche Pardot.</p>
+    <span class="sl-st">Corrigé le 27 nov.</span>
+  </div>
+</div>
+<p class="footnote">Search Console est ouverte pour le sous-domaine, Bing reste à brancher. Trois envois de test faits avec des adresses non Ayming restent dans Pardot et sont exclus des chiffres.</p>
+</div>
+</section>
+
+<section data-name="Ce qu'il faut améliorer" class="slide airy">
+<div class="slide-inner insights">
+<h1 class="slide-title compact">Ce qu'il faut améliorer</h1>
+<div class="sl-ac" style="margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1180px">
+  <div class="sl-ak ay-in" style="--d:0.10s"><i>1</i><h3>Attribuer les 23 autodiagnostics encore en file</h3><p>Leads dans FR MKG LEAD QUEUE et FR DATA MKG QUEUE, hors cible exclus.</p><div class="sl-mv"><b>23 leads</b><span>Ventes · SDR</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.18s"><i>2</i><h3>Requalifier Sogena, classé hors cible en 2025</h3><p>Jugé à 24 salariés sur la fiche, il déclare 292 salariés, 56 accidents et un indice de 191,8 contre 75,7 pour son secteur.</p><div class="sl-mv"><b>1 lead</b><span>Ventes</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.26s"><i>3</i><h3>Relancer les 57 inscrits sans autodiagnostic</h3><p>Par e-mail, avec la liste Pardot « Inscrits sans diagnostic ».</p><div class="sl-mv"><b>57 inscrits</b><span>Marketing</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.34s"><i>4</i><h3>Rattacher à la campagne de l'outil les rendez-vous qui en viennent</h3><p>EBS Le Relais Bretagne et LEA NATURE, inscrits à l'outil, ont un rendez-vous rattaché à une autre campagne.</p><div class="sl-mv"><b>2 rendez-vous à vérifier</b><span>Ventes</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.42s"><i>5</i><h3>Rendre le rendez-vous visible dans le rapport</h3><p>52 visiteurs vont au rapport, 6 cliquent vers un rendez-vous ou un consultant.</p><div class="sl-mv"><b>6 clics</b><span>Marketing</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.50s"><i>6</i><h3>Alléger les trois premières questions, à commencer par le secteur</h3><p>Q1 Secteur perd 9 visiteurs, la plus grosse perte du questionnaire.</p><div class="sl-mv"><b>16 des 18 abandons</b><span>Marketing</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.58s"><i>7</i><h3>Trouver des sources au-delà du webinaire et de l'e-mail</h3><p>SEO des 728 pages secteurs, 9 inscrits viennent de Google.</p><div class="sl-mv"><b>74 inscrits sur 113</b><span>Marketing</span></div></div>
+</div>
+</div>
+</section>
+
+<section data-name="Prochain point" class="slide chap">
+<div class="slide-inner chap-in"><div class="chap-t"><p class="chap-k ay-in" style="--d:.2s">Prochain point</p><h1 class="ay-in" style="--d:.3s">La suite du rendez-vous WINFARM</h1><p class="chap-s ay-in" style="--d:.4s">Le rendez-vous du 10 décembre, et ce que les commerciaux disent des rendez-vous EBS Le Relais Bretagne et LEA NATURE.</p></div></div>
+</section>
+  </main>
+
+  <script src="https://ayming-france.github.io/assets/engine/slides.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+  <script>
+    // Author credit (anti-plagiarism), placed in the engine's footer banner before the page counter once the banner exists
+    (function () {
+      var tries = 0;
+      var add = function () {
+        var controls = document.querySelector('.banner-controls');
+        if (controls) {
+          if (!document.querySelector('.banner-credit')) {
+            var credit = document.createElement('a');
+            credit.className = 'banner-credit';
+            credit.href = 'mailto:jencarnacion@ayming.com';
+            credit.textContent = 'Par José J Encarnación Saiter';
+            controls.parentNode.insertBefore(credit, controls);
+          }
+          return;
+        }
+        if (++tries < 50) setTimeout(add, 100);
+      };
+      add();
+    })();
+  </script>
+</body>
+</html>
