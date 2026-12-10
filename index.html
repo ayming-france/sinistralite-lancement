@@ -225,6 +225,9 @@
     .sl-ic .sl-st.fl { color: var(--ay-gray); background: var(--ay-bg-subtle); }
 
     /* 8 · actions */
+    .sl-ac5 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .sl-ac5 > * { grid-column: span 2; }
+    .sl-ac5 > :nth-child(4) { grid-column: 2 / span 2; }
     .sl-ac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; }
     .sl-ak { background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; }
     .sl-ak > i { width: 30px; height: 30px; border-radius: 50%; background: var(--ay-dark); color: #fff; font-style: normal; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
@@ -633,7 +636,7 @@
 <section data-name="Ce qu'il faut améliorer" class="slide airy">
 <div class="slide-inner insights">
 <h1 class="slide-title compact">Ce qu'il faut améliorer</h1>
-<div class="sl-ac" style="margin-top:22px">
+<div class="sl-ac sl-ac5" style="margin-top:22px">
   <div class="sl-ak ay-in" style="--d:0.10s"><i>1</i><h3>Traiter les autodiagnostics, le goulot du parcours</h3><p>5 des 56 ont un appel ou un rendez-vous enregistré depuis le 27 novembre, dont deux appels de 4 et 13 secondes.</p><div class="sl-mv"><b>9&nbsp;% traités</b><span>Ventes</span></div></div>
   <div class="sl-ak ay-in" style="--d:0.18s"><i>2</i><h3>Attribuer les 23 autodiagnostics encore en file</h3><p>Leads dans FR MKG LEAD QUEUE et FR DATA MKG QUEUE, hors cible exclus.</p><div class="sl-mv"><b>23 leads</b><span>Ventes · SDR</span></div></div>
   <div class="sl-ak ay-in" style="--d:0.26s"><i>3</i><h3>Requalifier Sogena, classé hors cible en 2025</h3><p>Jugé à 24 salariés sur la fiche, il déclare 292 salariés, 56 accidents et un indice de 191,8 contre 75,7 pour son secteur.</p><div class="sl-mv"><b>1 lead</b><span>Ventes</span></div></div>
