@@ -229,13 +229,20 @@
     .sl-ac5 > * { grid-column: span 2; }
     .sl-ac5 > :nth-child(4) { grid-column: 2 / span 2; }
     .sl-ac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; }
-    .sl-ak { background: var(--ay-bg-light); border: 1px solid var(--ay-line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; }
-    .sl-ak > i { width: 30px; height: 30px; border-radius: 50%; background: var(--ay-dark); color: #fff; font-style: normal; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-    .sl-ak h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--ay-text); }
+    .sl-ak { position: relative; overflow: hidden; background: #fff; border: 1px solid color-mix(in srgb, var(--ay-primary) 14%, #fff); border-radius: 16px; padding: 22px 20px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; box-shadow: 0 10px 28px -14px rgba(0, 59, 92, .28); }
+    .sl-ak::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--ay-primary), var(--kpi-up-text)); }
+    .sl-ak > i { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--ay-primary), var(--ay-dark)); color: #fff; font-style: normal; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .sl-ak h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--ay-dark); }
     .sl-ak p { margin: 0; font-size: 12.5px; color: var(--ay-gray); line-height: 1.4; }
-    .sl-ak .sl-mv { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--ay-line); padding-top: 9px; }
-    .sl-ak .sl-mv b { font-size: 14px; color: var(--ay-dark); font-weight: 800; }
-    .sl-ak .sl-mv span { font-size: 11px; font-weight: 700; color: var(--ay-gray); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+    .sl-ak .sl-mv { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; }
+    .sl-ak .sl-mv b { font-size: 20px; color: var(--ay-primary); font-weight: 800; letter-spacing: -.2px; }
+    .sl-ak .sl-mv span { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--ay-dark); border-radius: 999px; padding: 4px 10px; text-transform: uppercase; letter-spacing: .6px; white-space: nowrap; }
+    .sl-ak .sl-mv span.mk { background: var(--kpi-up-text); }
+    .sl-ak.top { background: linear-gradient(135deg, var(--ay-dark), color-mix(in srgb, var(--ay-dark) 70%, var(--ay-primary))); border-color: transparent; }
+    .sl-ak.top h3, .sl-ak.top .sl-mv b { color: #fff; }
+    .sl-ak.top p { color: rgba(255, 255, 255, .78); }
+    .sl-ak.top > i { background: #fff; color: var(--ay-dark); }
+    .sl-ak.top .sl-mv span { background: #fff; color: var(--ay-dark); }
 
     /* 4 · conversions, funnel beside the meetings */
     .sl-cg { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; width: 100%; align-items: start; }
@@ -637,11 +644,11 @@
 <div class="slide-inner insights">
 <h1 class="slide-title compact">Prochaines actions</h1>
 <div class="sl-ac sl-ac5" style="margin-top:22px">
-  <div class="sl-ak ay-in" style="--d:0.10s"><i>1</i><h3>Traiter les autodiagnostics, le goulot du parcours</h3><p>5 des 56 ont un appel ou un rendez-vous enregistré depuis le 27 novembre, dont deux appels de 4 et 13 secondes.</p><div class="sl-mv"><b>9&nbsp;% traités</b><span>Ventes</span></div></div>
+  <div class="sl-ak top ay-in" style="--d:0.10s"><i>1</i><h3>Traiter les autodiagnostics, le goulot du parcours</h3><p>5 des 56 ont un appel ou un rendez-vous enregistré depuis le 27 novembre, dont deux appels de 4 et 13 secondes.</p><div class="sl-mv"><b>9&nbsp;% traités</b><span>Ventes</span></div></div>
   <div class="sl-ak ay-in" style="--d:0.18s"><i>2</i><h3>Attribuer les 23 autodiagnostics encore en file</h3><p>Leads dans FR MKG LEAD QUEUE et FR DATA MKG QUEUE, hors cible exclus.</p><div class="sl-mv"><b>23 leads</b><span>Ventes · SDR</span></div></div>
   <div class="sl-ak ay-in" style="--d:0.26s"><i>3</i><h3>Requalifier Sogena, classé hors cible en 2025</h3><p>Jugé à 24 salariés sur la fiche, il déclare 292 salariés, 56 accidents et un indice de 191,8 contre 75,7 pour son secteur.</p><div class="sl-mv"><b>1 lead</b><span>Ventes</span></div></div>
-  <div class="sl-ak ay-in" style="--d:0.34s"><i>4</i><h3>Relancer les 57 inscrits sans autodiagnostic</h3><p>Par e-mail, avec la liste Pardot « Inscrits sans diagnostic ».</p><div class="sl-mv"><b>57 inscrits</b><span>Marketing</span></div></div>
-  <div class="sl-ak ay-in" style="--d:0.42s"><i>5</i><h3>Rattacher à la campagne de l'outil les rendez-vous qui en viennent</h3><p>EBS Le Relais Bretagne et LEA NATURE, inscrits à l'outil, ont un rendez-vous rattaché à une autre campagne.</p><div class="sl-mv"><b>2 rendez-vous à vérifier</b><span>Ventes</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.34s"><i>4</i><h3>Relancer les 57 inscrits sans autodiagnostic</h3><p>Par e-mail, avec la liste Pardot « Inscrits sans diagnostic ».</p><div class="sl-mv"><b>57 inscrits</b><span class="mk">Marketing</span></div></div>
+  <div class="sl-ak ay-in" style="--d:0.42s"><i>5</i><h3>Rattacher à la campagne de l'outil les rendez-vous qui en viennent</h3><p>EBS Le Relais Bretagne et LEA NATURE, inscrits à l'outil, ont un rendez-vous rattaché à une autre campagne.</p><div class="sl-mv"><b>2 rendez-vous</b><span>Ventes</span></div></div>
 </div>
 </div>
 </section>
